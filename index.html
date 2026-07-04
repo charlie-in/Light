@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light for the Unreached — Raffles Capital × City Harvest Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#16213E;
+    --night-2:#1E2C4F;
+    --dawn:#E8A548;
+    --dawn-soft:#F0C583;
+    --teal:#2C8C82;
+    --slate:#5C6F99;
+    --copper:#B5651D;
+    --parchment:#F7F2E7;
+    --ink:#1B2331;
+    --fog:#C9D4DE;
+    --line: rgba(27,35,49,0.12);
+    --display: 'Fraunces', serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--parchment);
+    line-height:1.5;
+  }
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  :focus-visible{
+    outline:3px solid var(--dawn);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:absolute;
+    top:0; left:0; right:0;
+    z-index:10;
+    padding:28px 0;
+  }
+  .nav .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .brandmark{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--fog);
+  }
+  .brandmark strong{color:#fff; font-weight:500;}
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#fff;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.35);
+    padding:9px 16px;
+    border-radius:2px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-cta:hover{ background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.6); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:center;
+    background: linear-gradient(180deg, #0E1730 0%, var(--night) 38%, var(--night-2) 62%, #3B3A5C 78%, #8A5A5A 88%, var(--dawn) 100%);
+    overflow:hidden;
+    padding-top:110px;
+    padding-bottom:80px;
+  }
+  .hero::before{
+    /* faint horizon glow */
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-10%;
+    height:60%;
+    background: radial-gradient(60% 100% at 50% 100%, rgba(232,165,72,0.55) 0%, rgba(232,165,72,0) 70%);
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--dawn-soft);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--dawn-soft);
+    display:inline-block;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.04;
+    color:#fff;
+    max-width:14ch;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--dawn-soft);
+  }
+  .verse-cite{
+    display:block;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--dawn-soft);
+    margin-top:14px;
+  }
+  .hero p.lede{
+    margin-top:28px;
+    max-width:52ch;
+    font-size:1.1rem;
+    color:var(--fog);
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:0.95rem;
+    padding:15px 28px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{
+    background:var(--dawn);
+    color:#1B2331;
+  }
+  .btn-primary:hover{ background:#f0b567; }
+  .btn-ghost{
+    background:transparent;
+    color:#fff;
+    border-color:rgba(255,255,255,0.4);
+  }
+  .btn-ghost:hover{ border-color:#fff; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:100px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:16px;
+    display:block;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.7rem, 3.4vw, 2.5rem);
+    letter-spacing:-0.01em;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:#3E4759;
+    font-size:1.02rem;
+  }
+
+  /* ---------- NEED / REGIONS ---------- */
+  .regions{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .region-card{
+    background:var(--parchment);
+    padding:32px 24px;
+  }
+  .region-index{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+    margin-bottom:18px;
+  }
+  .region-card h3{
+    font-family:var(--display);
+    font-size:1.3rem;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .region-card p{
+    font-size:0.92rem;
+    color:#4A5468;
+  }
+
+  /* ---------- VERSE QUOTE ---------- */
+  .verse-quote{
+    margin-top:48px;
+    padding:36px 40px;
+    border-left:3px solid var(--dawn);
+    background:#FBF8F1;
+  }
+  .verse-quote p{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--night);
+    line-height:1.5;
+    margin-bottom:10px;
+  }
+  .verse-quote-cite{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--copper);
+  }
+
+  /* ---------- KEY INITIATIVE / FLOW ---------- */
+  .flow{
+    display:flex;
+    align-items:stretch;
+    gap:0;
+    flex-wrap:wrap;
+  }
+  .flow-step{
+    flex:1 1 240px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:30px 26px;
+    position:relative;
+  }
+  .flow-icon{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--night);
+    color:var(--dawn-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+    margin-bottom:18px;
+  }
+  .flow-step h3{
+    font-family:var(--display);
+    font-size:1.2rem;
+    font-weight:600;
+    color:var(--night);
+    margin-bottom:10px;
+  }
+  .flow-step p{
+    font-size:0.92rem;
+    color:#4A5468;
+  }
+  .flow-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--copper);
+    display:block;
+    margin-bottom:10px;
+  }
+  .flow-arrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 48px;
+    color:var(--slate);
+    font-size:1.4rem;
+  }
+  @media (max-width: 760px){
+    .flow-arrow{ flex:0 0 100%; transform:rotate(90deg); padding:6px 0; }
+  }
+  .tech-partner{
+    margin-top:32px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+  .tech-partner-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:block;
+    margin-bottom:8px;
+  }
+  .tech-partner p{
+    font-size:0.92rem;
+    color:#4A5468;
+  }
+  .tech-partner a{
+    color:var(--copper);
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--copper);
+  }
+  .tech-partner a:hover{ color:var(--night); border-color:var(--night); }
+
+  /* ---------- FOUR T'S / GAUGES ---------- */
+  .gauges{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:24px;
+  }
+  .gauge-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:32px 26px 28px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .gauge-card:hover{
+    border-color: var(--gauge-color, var(--teal));
+    box-shadow: 0 10px 26px -18px rgba(27,35,49,0.35);
+  }
+  .gauge-dial{ margin-bottom:20px; }
+  .gauge-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color: var(--gauge-color, var(--teal));
+    margin-bottom:8px;
+    display:block;
+  }
+  .gauge-card h3{
+    font-family:var(--display);
+    font-size:1.4rem;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .gauge-card p{
+    font-size:0.94rem;
+    color:#4A5468;
+  }
+
+  /* ---------- FORM ---------- */
+  .register{
+    background:var(--night);
+    color:#fff;
+    border-radius:6px;
+    padding:56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .register::after{
+    content:"";
+    position:absolute;
+    top:-40%; right:-10%;
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(232,165,72,0.22) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .register-head{ position:relative; z-index:1; max-width:560px; margin-bottom:44px; }
+  .register-head .section-tag{ color:var(--dawn-soft); }
+  .register-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.7rem, 3.2vw, 2.3rem);
+    color:#fff;
+  }
+  .register-head p{ margin-top:14px; color:var(--fog); }
+
+  form{ position:relative; z-index:1; }
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+  }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--fog);
+  }
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=tel],
+  .field textarea{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:2px;
+    padding:13px 14px;
+    color:#fff;
+    font-family:var(--body);
+    font-size:0.96rem;
+  }
+  .field input::placeholder, .field textarea::placeholder{ color:rgba(255,255,255,0.35); }
+  .field textarea{ resize:vertical; min-height:100px; }
+
+  fieldset{ border:none; margin-bottom:28px; }
+  legend{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--fog);
+    margin-bottom:14px;
+  }
+  .track-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:12px;
+  }
+  .track-option{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:3px;
+    padding:16px;
+    cursor:pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .track-option:hover{ border-color:rgba(255,255,255,0.4); }
+  .track-option input{ margin-top:3px; accent-color:var(--dawn); }
+  .track-option .t-name{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:0.95rem;
+    color:#fff;
+    display:block;
+  }
+  .track-option .t-sub{
+    font-size:0.82rem;
+    color:var(--fog);
+    display:block;
+    margin-top:2px;
+  }
+
+  .submit-row{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-top:8px;
+    flex-wrap:wrap;
+  }
+  .form-note{ font-size:0.82rem; color:rgba(255,255,255,0.5); max-width:40ch; }
+
+  .confirm{
+    display:none;
+    position:relative; z-index:1;
+    padding:40px 0 8px;
+  }
+  .confirm.show{ display:block; }
+  .confirm .check{
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1px solid var(--dawn);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+  }
+  .confirm h3{ font-family:var(--display); font-size:1.5rem; margin-bottom:10px; }
+  .confirm p{ color:var(--fog); max-width:44ch; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:48px 0 60px;
+    border-top:1px solid var(--line);
+  }
+  .foot-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .foot-brands{
+    font-family:var(--display);
+    font-size:1.1rem;
+    font-weight:600;
+  }
+  .foot-brands span{ color:var(--slate); font-family:var(--body); font-weight:400; font-size:0.95rem; }
+  footer .meta{
+    font-family:var(--mono);
+    font-size:11px;
+    color:#7B8496;
+    letter-spacing:0.06em;
+  }
+
+  @media (max-width: 860px){
+    .regions{ grid-template-columns:1fr 1fr; }
+    .field-row{ grid-template-columns:1fr; }
+    .register{ padding:36px 24px; }
+    section{ padding:72px 0; }
+  }
+  @media (max-width: 560px){
+    .regions{ grid-template-columns:1fr; }
+    .hero{ padding-top:130px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <div class="brandmark"><strong>Raffles Capital</strong> × City Harvest Church</div>
+      <a class="nav-cta" href="#register">Register interest</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-content">
+      <span class="eyebrow">A joint initiative</span>
+      <h1>“Let there be <em>light</em>.”</h1>
+      <span class="verse-cite">Genesis 1:3</span>
+      <p class="lede">Raffles Capital, in partnership with City Harvest Church, is mobilizing resources to bring clean water, power, and light to unreached communities across India, Indonesia, the Philippines, and Indochina — meeting practical needs while opening doors for the gospel.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#register">Register your interest</a>
+        <a class="btn btn-ghost" href="#need">See the need</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="need">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">The need</span>
+        <h2>Four regions, one gap.</h2>
+        <p>Each of these communities sits without reliable access to clean water or power — and largely without access to anyone who has shared the gospel with them.</p>
+      </div>
+      <div class="regions">
+        <div class="region-card">
+          <div class="region-index">01 / IN</div>
+          <h3>India</h3>
+          <p>Rural villages with no grid access and unreached people groups with no known gospel witness.</p>
+        </div>
+        <div class="region-card">
+          <div class="region-index">02 / ID</div>
+          <h3>Indonesia</h3>
+          <p>Remote island communities where water and electricity infrastructure has never reached.</p>
+        </div>
+        <div class="region-card">
+          <div class="region-index">03 / PH</div>
+          <h3>Philippines</h3>
+          <p>Off-grid provincial communities in need of dependable light and safe drinking water.</p>
+        </div>
+        <div class="region-card">
+          <div class="region-index">04 / IC</div>
+          <h3>Indochina</h3>
+          <p>Border communities across the Mekong region living without power or an existing church presence.</p>
+        </div>
+      </div>
+
+      <div class="verse-quote">
+        <p>"To the thirsty I will give water without cost from the spring of the water of life."</p>
+        <span class="verse-quote-cite">Revelation 21:6</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="key-initiative">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Key initiative</span>
+        <h2>One solar system. Three lifelines.</h2>
+        <p>At the center of each deployment is a single mobile solar power system — engineered to solve the water and light gap with one self-contained, off-grid unit.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-icon">☀</div>
+          <span class="flow-tag">Power source</span>
+          <h3>Mobile Solar Power System</h3>
+          <p>A portable, off-grid solar array generates electricity on site — no fuel, no grid connection, and no ongoing cost beyond basic upkeep. This is the single power source for everything that follows.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">💧</div>
+          <span class="flow-tag">Primary load</span>
+          <h3>Air-to-Water Generator</h3>
+          <p>The bulk of the system's power drives an air-to-water generator, which draws moisture from the atmosphere and condenses it into clean, drinkable water — no well, no river, no dependence on rainfall.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">💡</div>
+          <span class="flow-tag">Balance power</span>
+          <h3>LED Lighting</h3>
+          <p>The balance of power left over after the generator's needs are met is routed to LED lighting — giving the community reliable light after dark, often for the first time.</p>
+        </div>
+      </div>
+
+      <div class="tech-partner">
+        <span class="tech-partner-label">Technology partner</span>
+        <p>In its first instance, this technology is provided by <a href="https://www.novaemergy.com" target="_blank" rel="noopener">Nova</a> — sourcing advanced, cost-effective technologies built to reach the outback, outlying, and mountainous areas this initiative serves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ways" style="background:#F1EBDC;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Four ways in</span>
+        <h2>What we're gathering.</h2>
+        <p>Every resource below moves a specific project forward — from an engineer on the ground to the funding tranche that pays for the pump.</p>
+      </div>
+
+      <div class="gauges">
+        <div class="gauge-card" style="--gauge-color:#E8A548">
+          <div class="gauge-dial">
+            <svg width="64" height="40" viewBox="0 0 64 40">
+              <path d="M4 36 A28 28 0 0 1 60 36" fill="none" stroke="#E5DFCF" stroke-width="6" stroke-linecap="round"/>
+              <path d="M4 36 A28 28 0 0 1 44 10" fill="none" stroke="#E8A548" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="32" cy="36" r="3" fill="#1B2331"/>
+              <line x1="32" y1="36" x2="46" y2="16" stroke="#1B2331" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="gauge-label">Talent</span>
+          <h3>People who can build it</h3>
+          <p>Engineers, electricians, water &amp; sanitation specialists, medical volunteers, translators, and media hands willing to serve on the ground or remotely.</p>
+        </div>
+
+        <div class="gauge-card" style="--gauge-color:#2C8C82">
+          <div class="gauge-dial">
+            <svg width="64" height="40" viewBox="0 0 64 40">
+              <path d="M4 36 A28 28 0 0 1 60 36" fill="none" stroke="#E5DFCF" stroke-width="6" stroke-linecap="round"/>
+              <path d="M4 36 A28 28 0 0 1 32 8" fill="none" stroke="#2C8C82" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="32" cy="36" r="3" fill="#1B2331"/>
+              <line x1="32" y1="36" x2="32" y2="12" stroke="#1B2331" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="gauge-label">Technology</span>
+          <h3>Equipment that lasts</h3>
+          <p>Solar power systems, water filtration and purification units, micro-grid components, and off-grid lighting fit for the terrain.</p>
+        </div>
+
+        <div class="gauge-card" style="--gauge-color:#5C6F99">
+          <div class="gauge-dial">
+            <svg width="64" height="40" viewBox="0 0 64 40">
+              <path d="M4 36 A28 28 0 0 1 60 36" fill="none" stroke="#E5DFCF" stroke-width="6" stroke-linecap="round"/>
+              <path d="M4 36 A28 28 0 0 1 20 10" fill="none" stroke="#5C6F99" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="32" cy="36" r="3" fill="#1B2331"/>
+              <line x1="32" y1="36" x2="18" y2="16" stroke="#1B2331" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="gauge-label">Territory</span>
+          <h3>Local access &amp; trust</h3>
+          <p>On-the-ground churches, missionaries, and NGO partners who bring relationships, cultural fluency, land access, and long-term presence.</p>
+        </div>
+
+        <div class="gauge-card" style="--gauge-color:#B5651D">
+          <div class="gauge-dial">
+            <svg width="64" height="40" viewBox="0 0 64 40">
+              <path d="M4 36 A28 28 0 0 1 60 36" fill="none" stroke="#E5DFCF" stroke-width="6" stroke-linecap="round"/>
+              <path d="M4 36 A28 28 0 0 1 56 22" fill="none" stroke="#B5651D" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="32" cy="36" r="3" fill="#1B2331"/>
+              <line x1="32" y1="36" x2="54" y2="24" stroke="#1B2331" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="gauge-label">Tranche</span>
+          <h3>Funding, staged</h3>
+          <p>Seed capital, matched giving, and milestone-based instalments that release as each project — a well, a grid, a witness — takes shape.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register">
+    <div class="wrap">
+      <div class="register">
+        <div class="register-head">
+          <span class="section-tag">Register your interest</span>
+          <h2>Tell us how you'd like to help.</h2>
+          <p>Whether you're offering a skill, a piece of equipment, local access, or funding — this takes two minutes. We'll follow up with specifics for the track you choose.</p>
+        </div>
+
+        <form id="interest-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="org">Organization (optional)</label>
+              <input type="text" id="org" name="org" placeholder="Company, church, or none">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" placeholder="+65 0000 0000">
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Which track(s) can you support? *</legend>
+            <div class="track-grid">
+              <label class="track-option">
+                <input type="checkbox" name="track" value="Talent">
+                <span><span class="t-name">Talent</span><span class="t-sub">Skills &amp; volunteer time</span></span>
+              </label>
+              <label class="track-option">
+                <input type="checkbox" name="track" value="Technology">
+                <span><span class="t-name">Technology</span><span class="t-sub">Equipment &amp; systems</span></span>
+              </label>
+              <label class="track-option">
+                <input type="checkbox" name="track" value="Territory">
+                <span><span class="t-name">Territory</span><span class="t-sub">Local access &amp; partnership</span></span>
+              </label>
+              <label class="track-option">
+                <input type="checkbox" name="track" value="Tranche">
+                <span><span class="t-name">Tranche</span><span class="t-sub">Staged funding</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field" style="margin-bottom:28px;">
+            <label for="details">Tell us more (optional)</label>
+            <textarea id="details" name="details" placeholder="What you have in mind, and any region you'd like to focus on..."></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Submit interest</button>
+            <span class="form-note">Responses are saved directly to a Google Sheet — see setup note in the code comments before going live.</span>
+          </div>
+        </form>
+
+        <div class="confirm" id="confirm-block">
+          <div class="check">
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7L6.5 12.5L17 1.5" stroke="#E8A548" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Thank you — you're on the list.</h3>
+          <p id="confirm-detail">We've noted your interest and will be in touch with next steps for your track.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div class="foot-brands">Raffles Capital <span>× City Harvest Church</span></div>
+      <div class="meta">LIGHT FOR THE UNREACHED — 2026</div>
+    </div>
+  </footer>
+
+<script>
+  /*
+    ── GOOGLE SHEETS SETUP (Option B) ──────────────────────────────────────
+    1. Create a Google Sheet. Add a header row: Timestamp | Name | Org | Email | Phone | Tracks | Details
+    2. In the Sheet: Extensions → Apps Script. Replace the code with:
+
+        function doPost(e) {
+          var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
+          var data = JSON.parse(e.postData.contents);
+          sheet.appendRow([
+            new Date(), data.name, data.org, data.email, data.phone,
+            (data.tracks || []).join(', '), data.details
+          ]);
+          return ContentService.createTextOutput(JSON.stringify({ result: 'success' }))
+            .setMimeType(ContentService.MimeType.JSON);
+        }
+
+    3. Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone.
+    4. Copy the deployment URL and paste it below as SHEETS_ENDPOINT.
+    5. Redeploy (New deployment, not just Save) any time you edit the script.
+    ─────────────────────────────────────────────────────────────────────────
+  */
+  const SHEETS_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  const form = document.getElementById('interest-form');
+  const confirmBlock = document.getElementById('confirm-block');
+  const confirmDetail = document.getElementById('confirm-detail');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const checked = Array.from(form.querySelectorAll('input[name="track"]:checked')).map(c => c.value);
+    if (checked.length === 0){
+      alert('Please select at least one track you can support.');
+      return;
+    }
+    const entry = {
+      name: form.name.value,
+      org: form.org.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      tracks: checked,
+      details: form.details.value,
+      submittedAt: new Date().toISOString()
+    };
+
+    if (SHEETS_ENDPOINT.startsWith("PASTE_")) {
+      console.warn('SHEETS_ENDPOINT is not configured yet — response was not saved anywhere. See setup note above the script.');
+      showConfirmation(entry, checked);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+    try {
+      // no-cors: Apps Script web apps don't return CORS headers, so the response
+      // body isn't readable here — we optimistically confirm on successful send.
+      await fetch(SHEETS_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(entry)
+      });
+      showConfirmation(entry, checked);
+    } catch (err) {
+      console.error('Submission failed:', err);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit interest';
+      alert('Something went wrong sending your response. Please try again in a moment.');
+    }
+  });
+
+  function showConfirmation(entry, checked){
+    confirmDetail.textContent = 'We\'ve noted your interest in ' + checked.join(', ') + ' and will follow up at ' + entry.email + '.';
+    form.style.display = 'none';
+    confirmBlock.classList.add('show');
+  }
+</script>
+</body>
+</html>
